@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port Alder acesa · Painel de Receita dos Hotéis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">Associação de Hoteleiros de Port Alder · 14 hotéis · 2027 e 2028</p>
+<h1>Port Alder, vista da baía</h1>
+<p class="lead">Cada prédio é um hotel. Quanto mais alto, mais ele fatura por quarto. Quanto mais janelas acesas, mais cheio ele está. A bandeira no topo mostra se ele vence a concorrência: <b class="verde">verde</b> acima de 100, <b class="verm">vermelha</b> abaixo.</p>
+<ol class="como-usar">
+<li><b>1</b> Escolha o ano e a categoria na barra abaixo.</li>
+<li><b>2</b> Clique num prédio para isolar o hotel.</li>
+<li><b>3</b> Role a página e leia a frase azul de cada gráfico.</li>
+</ol>
+<button class="tour-btn" data-tour="intro">▶ Ver o tour animado: explica cada parte do painel</button>
+</div>
+<div class="cidade" id="cidade"></div>
+<p class="wrap dica-rolar" id="dica-rolar" hidden>↔ Deslize para o lado para ver todos os hotéis, até o último, no canto direito.</p>
+<div class="wrap anatomia" id="anatomia"><h2>O que cada parte do prédio significa</h2><ul>
+<li><b>Altura</b>É o RevPAR: a receita por quarto disponível. Quanto mais alto, mais o hotel fatura por quarto.</li>
+<li><b>Largura</b>É o número de quartos do hotel. Prédio largo, hotel grande.</li>
+<li><b>Janelas acesas</b>É a ocupação, ou seja, a parte dos quartos vendidos. Sete em cada dez janelas acesas quer dizer cerca de 70% de ocupação.</li>
+<li><b>Bandeira no topo</b>É o RGI, que compara o hotel com os concorrentes. Verde: 100 ou mais. Vermelha: abaixo de 100.</li>
+<li><b>Cor e número</b>A cor é a categoria (Luxo, Superior, Boutique, Intermediário ou Econômico). O número embaixo é o número do hotel.</li>
+</ul><p>Quais janelas acendem é só efeito visual: o que vale é a quantidade de janelas acesas.</p><button class="ajuda" data-tour="predios">▶ Ver explicação animada dos prédios</button></div>
+<p class="wrap leitura-hero" id="l-cidade"></p>
+</header>
+<div class="barra" role="region" aria-label="Filtros">
+<div class="wrap barra-in">
+<div class="grupo"><span class="rot">Ano</span><div class="seg" id="f-ano"></div></div>
+<div class="grupo"><span class="rot">Categoria</span><div class="chips" id="f-tier"></div></div>
+<div class="grupo"><label class="rot" for="f-hotel-sel">Hotel</label><select id="f-hotel-sel"></select></div>
+<div class="grupo" id="f-hotel-box" hidden><button class="chip ativo" id="f-hotel" title="Voltar para todos os hotéis"></button></div>
+<button class="limpar" id="limpar">Limpar filtros</button>
+</div>
+</div>
+<main class="wrap">
+<div id="demo" class="aviso" hidden><b>Dados de exemplo.</b> Os números são inventados, só para testar o painel.</div>
+<p class="resumo" id="resumo"></p>
+<div id="vazio" class="vazio" hidden>Nenhum dado para essa combinação de filtros. Clique em “Limpar filtros” para voltar.</div>
+<div id="conteudo">
+<section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+
+<section id="s1" class="bloco">
+<div class="cab"><span class="num">1</span><div><h2>Quem vai melhor que a concorrência?</h2><button class="ajuda" data-tour="linha">▶ Ver explicação</button><p>Cada hotel só é comparado com os <span class="tip" tabindex="0" data-tip="Concorrentes diretos: os hotéis da mesma categoria. Um motel de beira de estrada não concorre com um resort de luxo.">concorrentes diretos</span>, ou seja, os hotéis da sua própria categoria.</p></div></div>
+<div class="duo">
+<article class="card"><h3>Receita por quarto, mês a mês</h3><p class="sub" id="sub-linha"></p><div class="gr" id="linha"></div><p class="leitura" id="l-linha"></p></article>
+<article class="card"><h3>Quem cobra caro e quem enche</h3><p class="sub">Cada bolha é um hotel. Clique para isolar. Bolha maior, mais receita.</p><div class="gr mapa" id="mapa"></div><p class="leitura" id="l-mapa"></p></article>
+</div>
+<details class="como"><summary>Como ler esses gráficos</summary><p>Na linha, o hotel acima da tracejada fatura mais por quarto que os concorrentes. No mapa, 100 significa “igual aos concorrentes”: quanto mais à direita, mais caro; quanto mais no alto, mais cheio. O melhor canto é o superior direito. <b>Caro e vazio</b> sugere preço acima do que o mercado aceita.</p></details>
+</section>
+
+<section id="s2" class="bloco">
+<div class="cab"><span class="num">2</span><div><h2>Mexer no preço funciona?</h2><button class="ajuda" data-tour="decisoes">▶ Ver explicação</button><p>Toda semana o hotel decide <b>aumentar, manter ou reduzir</b> a diária. Veja o que aconteceu na semana seguinte.</p></div></div>
+<article class="card"><h3>Resultado da semana seguinte, por decisão</h3><p class="sub">“Melhor” e “pior” comparam o RevPAR da semana seguinte com o da semana da decisão. Variações de até 1,5% para mais ou para menos contam como “igual”.</p><div id="decisoes"></div><p class="leitura" id="l-dec"></p><p class="alerta">Atenção: é uma observação, não uma prova. Uma semana melhor depois de um aumento de preço não garante que o aumento causou a melhora.</p></article>
+</section>
+
+<section id="s3" class="bloco">
+<div class="cab"><span class="num">3</span><div><h2>O que dizem os hóspedes?</h2><button class="ajuda" data-tour="motivos">▶ Ver explicação</button><p>Toda avaliação nasce de um entre 11 cenários. Veja o que mais aparece e quanto pesa o lado negativo.</p></div></div>
+<div class="duo">
+<article class="card"><h3>Motivos das avaliações</h3><p class="sub">Número de avaliações por cenário.</p><div id="motivos"></div><p class="leitura" id="l-mot"></p></article>
+<article class="card"><h3>Distribuição das notas</h3><p class="sub">Quantas avaliações receberam cada nota, de 1 a 5 estrelas.</p><div id="notas"></div><p class="leitura" id="l-nota"></p></article>
+</div>
+</section>
+
+<section class="bloco">
+<div class="cab"><span class="num">★</span><div><h2>Hotéis em detalhe</h2><button class="ajuda" data-tour="tabela">▶ Ver explicação</button><p>Ordenados pelo RGI, do menor para o maior: no topo ficam os hotéis que mais perdem para a concorrência. O símbolo ⚠ marca RGI abaixo de 100. Clique num cabeçalho para reordenar e num nome para isolar o hotel.</p></div></div>
+<article class="card"><div class="rolagem"><table><thead id="thead"></thead><tbody id="corpo"></tbody></table></div></article>
+</section>
+</div>
+<footer class="rodape"><b>Fonte dos dados:</b> Nice Rooms: Hotel Revenue, MARS and Reviews (Kaggle, licença CC BY 4.0), 14 hotéis, 2027 e 2028. <b>Atenção:</b> o conjunto de dados é sintético. Hotéis, cidade e números são fictícios, e as conclusões não valem para o mercado hoteleiro real.</footer>
+</main>
+<aside id="tour" class="tour" hidden role="dialog" aria-label="Tour animado do painel">
+<div class="tour-top"><span id="tour-n"></span><button id="tour-x" aria-label="Fechar o tour">✕</button></div>
+<h3 id="tour-t"></h3><p id="tour-p"></p>
+<div class="tour-bar"><i id="tour-prog"></i></div>
+<div class="tour-ctl"><button id="tour-ant">◀ Voltar</button><button id="tour-play">⏸ Pausar</button><button id="tour-prox">Próximo ▶</button><label><input type="checkbox" id="tour-voz"> Narração em voz</label></div>
+<div class="tour-pts" id="tour-pts"></div>
+</aside>
+<div id="tt" class="tt" hidden></div>
+<script src="dados.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
